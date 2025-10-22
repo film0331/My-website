@@ -1,0 +1,215 @@
+/* ========== 你的原始規則（保留） ========== */
+strong { color: white; background-color: darkblue; }
+img { border-radius: 50%; }  /* 全域預設圓形；sidebar 會再強化一次 */
+em { color: white; background-color: darkgreen; }
+.over { text-decoration: wavy underline; }
+a:link      { color: green; background-color: transparent; text-decoration: none; }
+a:visited   { color: pink;  background-color: transparent; text-decoration: none; }
+a:hover     { color: red;   background-color: transparent; text-decoration: underline; }
+a:active    { color: yellow;background-color: transparent; text-decoration: underline; }
+
+body ul li a:hover { background-color: aqua; }
+div { overflow: auto; }
+/* fadeIn and blurIn effects*/
+  @keyframes blurIn {
+    0%   { filter: blur(0px); }
+    100% { filter: blur(5px); }
+  }
+
+  @keyframes fadeIn {
+    0%   { opacity: 0; }
+    100% { opacity: 1; }
+  }
+/*fadeIn caption effect*/
+    .fadeInCaption {
+    position: absolute;
+    bottom: 20px;
+    left: 0;
+    right: 0;
+    color: #e671b8;
+    font-size: 24px;
+    opacity: 0;
+    animation: fadeIn 4s forwards;
+    animation-delay: 1.5s;
+  }
+/* ========== 色票與版面基礎 ========== */
+:root{
+  --bg:#ffffff;
+  --text:#222;
+  --muted:#666;
+  --border:#e9edf0;
+  --brand:#2e7d32;
+  --brand-deep:#1b5e20;
+  --brand-darker:#145a1e;
+
+  /* avatar 顏色 */
+  --badge-bg:#0a3d62;
+  --badge-bg-rgb:10,61,98;
+}
+
+html{ scroll-behavior:smooth; }
+body{
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, "Noto Sans TC", sans-serif;
+  line-height: 1.7;
+}
+
+.container{ max-width: 980px; margin: 0 auto; padding: 24px 16px; }
+[id]{ scroll-margin-top: 72px; }
+
+h1{ font-size: 32px; margin: 16px 0 12px; line-height: 1.25; }
+h2{ font-size: 22px; margin: 28px 0 12px; line-height: 1.35; }
+p{ margin: 10px 0; color: var(--text); }
+hr{ border: none; border-top: 1px solid var(--border); margin: 24px 0; }
+
+/* 內容目錄 */
+.toc{ padding: 12px 14px; background: #f7faf8; border: 1px solid var(--border); border-radius: 8px; }
+.toc a{ color: var(--brand); text-decoration: none; }
+.toc a:hover{ text-decoration: underline; }
+
+ul, ol{ margin: 10px 0 10px 22px; }
+ul ul, ol ul, ul ol, ol ol{ margin-left: 18px; }
+ul[style], ol[style]{ margin-left: 22px; }
+
+button{
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--brand);
+  background: var(--brand);
+  color: #fff; font-weight: 700; cursor: pointer;
+}
+button:hover{ background: var(--brand-deep); }
+button:active{ background: var(--brand-darker); }
+
+/* 內文連結（避免全域粉紅/紅色太搶） */
+.content a{ color: #0b63c9; text-decoration: none; }
+.content a:hover{ text-decoration: underline; }
+.content a:visited{ color: #7a4bb3; }
+
+/* 導覽列 */
+.navbar{
+  position: sticky; top: 0; z-index: 1000;
+  background: var(--brand);
+  box-shadow: 0 2px 6px rgba(0,0,0,.12);
+  display: flex; justify-content: center; gap: 8px; padding: 8px 16px;
+}
+.navbar > a,
+.navbar > a:link,
+.navbar > a:visited{
+  display: inline-block; padding: 10px 14px; border-radius: 8px;
+  color: #fff !important; text-decoration: none !important;
+  font-weight: 700; letter-spacing: .2px;
+}
+.navbar > a:hover{ background: var(--brand-deep) !important; color:#fff !important; }
+.navbar > a.active{ background: var(--brand-darker) !important; color:#fff !important; }
+
+/* 兩欄布局 */
+.two-col{ display: flex; gap: 24px; }
+.sidebar{
+  flex: 0 0 260px;
+  background: #f9fafb; border: 1px solid #e0e0e0; border-radius: 10px;
+  padding: 16px; height: fit-content; box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+.sidebar img{
+  display: block; margin: 0 auto 16px;
+  border-radius: 50% !important; box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  max-width: 100%;
+}
+.content{ flex: 1; }
+
+@media (max-width: 768px){
+  .two-col { flex-direction: column; }
+  .sidebar { flex: none; width: 100%; }
+}
+
+/* ===== Avatar hover overlay（符合題目） ===== */
+.avatar-badge{
+  position: relative;
+  width: 220px;              /* 想變大就改這裡 */
+  aspect-ratio: 1/1;
+  background: var(--badge-bg);
+  border-radius: 50%;
+  margin: 0 auto 16px;
+  box-shadow: 0 6px 18px rgba(0,0,0,.12);
+}
+
+/* 內圈：決定外環厚度（inset 值越小，外環越薄） */
+.badge-inner{
+  position: absolute;
+  inset: 10px;               /* 外圈厚度 */
+  border-radius: 50%;
+  overflow: hidden;          /* 把圖片裁成圓形 */
+}
+
+/* 兩張圖尺寸一致、鋪滿、可淡入 */
+.badge-img{
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: opacity .45s ease;
+  pointer-events: none;      /* 讓滑鼠事件給 <area> */
+}
+.badge-img.overlay{ opacity: 0; }
+.avatar-badge:hover .badge-img.overlay{ opacity: 1; }
+/* 原本可能是 .badge-img { pointer-events: none; } */
+.badge-img { pointer-events: auto; }           /* 讓底圖能接到 click */
+.badge-img.overlay { pointer-events: none; }   /* 覆蓋圖不截走事件 */
+
+/* 底部 15% 半透明文字 */
+.badge-caption{
+  position: absolute; left: 10%; right: 10%; bottom: 15%;
+  text-align: center; padding: 6px 10px;
+  color: var(--badge-bg);
+  background: rgba(var(--badge-bg-rgb), .5);
+  font-weight: 700; border-radius: 8px; line-height: 1.3;
+  opacity: 0; transition: opacity .45s ease;
+}
+.avatar-badge:hover .badge-caption{ opacity: 1; }
+
+/* 滑過可點區時顯示手指游標 */
+area { cursor: pointer; }
+
+/* 小螢幕自適應 */
+@media (max-width: 480px){
+  .avatar-card{ width: 180px; height: 180px; }
+}
+
+/*Table CSS*/
+table {
+    margin: 30px auto;
+    border-collapse: separate;
+    border-spacing: 2px; /* 對應 cellspacing */
+    background-color: #fff;
+    width: 80%;
+  }
+
+  th, td {
+    padding: 10px 15px; /* 對應 cellpadding */
+    text-align: center;
+    border: 1px solid #ddd;
+  }
+
+  /* 最上面表頭列 */
+  thead th {
+    background-color: #4a4a4a;
+    color: white;
+    font-weight: bold;
+  }
+
+  /* 左側時間欄 */
+  tbody th {
+    background-color: #e8e8e8;
+    font-weight: bold;
+  }
+  /* 課程背景顏色區分 */
+  .green { background-color: #d5f0d5; }   /* 經濟學 / Business */
+  .orange { background-color: #f9e0c4; }  /* 物理 / Physics */
+  .blue { background-color: #d9e8f5; }    /* 數學 / Applied Math */
+  .pink {background-color: #ff99e9;}
+  .yellow {background-color: #e1ff00;}
+  .rice {background-color: #eae1a5;}
+  /* 對齊與寬度微調 */
+  th:first-child, td:first-child {
+    width: 120px;
+  }

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Home</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- 導覽列（每頁相同，只改 active） -->
+  <div class="navbar">
+    <a class="active" href="index.htm">Home</a>
+    <a href="news.htm">News</a>
+    <a href="contact.htm">Contact</a>
+    <a href="schedule.htm">Schedule</a>
+    <a href="about.htm">About</a>
+  </div>
+
+  <!-- 兩欄：左側固定資訊＋右側頁面內容 -->
+  <main class="container two-col">
+    <aside class="sidebar">
+      <div class="avatar-badge">
+        <!-- 內圈：讓圖片被圓形裁切 -->
+        <div class="badge-inner">
+          <!-- 第一張透明 PNG（底圖，綁 image map） -->
+          <img
+            class="badge-img base"
+            src="https://s2.coinmarketcap.com/static/img/coins/200x200/33892.png"
+            alt="Profile photo"
+            usemap="#faceMap"
+          />
+
+          <!-- 第二張透明 PNG（滑鼠移入淡入） -->
+          <img
+            class="badge-img overlay"
+            src="https://media.discordapp.net/attachments/1123645497916260465/1427959691241197629/bananacat.png?ex=68f21418&is=68f0c298&hm=dc53a8a5f78c8842dc46ca7aa830642275361ff0a0e541708cb8553d72c0d69a&=&format=webp&quality=lossless&width=525&height=525"
+            alt="Overlay image"
+          />
+        </div>
+
+        <!-- 底部 15% 的半透明說明文字框 -->
+        <div class="badge-caption">GuangCheng Li</div>
+      </div>
+
+      <!-- 聯絡資訊 -->
+      <p><strong>Email：</strong> t113590019@ntut.org.tw</p>
+      <p><strong>Website：</strong> <a href="https://www.youtube.com" target="_blank">YouTube</a></p>
+
+      <!-- Image map：用 poly 定義「臉」範圍 -->
+      <!-- 下方座標以 200×200 原圖為基準，已先大致圈住中央臉部；之後可用 PixSpy 微調 -->
+      <!-- 測試版：先確定能點（應該整張圖都可點開） -->
+<map name="faceMap">
+  <area shape="rect" coords="0,0,120,120"
+        href="https://makeagif.com/gif/happy-cat-XP1UHt" target="_blank">
+</map>
+
+    </aside>
+
+    <section class="content">
+      <h1>Welcome</h1>
+      <p>這是首頁，使用上方導覽列切換各頁。</p>
+    </section>
+  </main>
+
+  <!-- 讓 image map 在縮放時自動等比例調整 -->
+  <script src="https://cdn.jsdelivr.net/npm/image-map-resizer@1.0.10/js/imageMapResizer.min.js"></script>
+  <script>imageMapResize();</script>
+</body>
+</html>
